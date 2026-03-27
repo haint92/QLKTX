@@ -1,0 +1,72 @@
+@model IEnumerable<QLKTX.Models.NguoiRaVao>
+
+@{
+    ViewData["Title"] = "Ghi Nhận Ra Vào";
+}
+
+<div class="page-header">
+    <div class="row">
+        <div class="col-md-8">
+            <h1><i class="fas fa-sign-in-alt"></i> Ghi Nhận Ra Vào</h1>
+        </div>
+        <div class="col-md-4 text-end">
+            <a asp-action="Create" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Ghi Nhận Mới
+            </a>
+        </div>
+    </div>
+</div>
+
+@if (Model.Any())
+{
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Tên</th>
+                        <th>Số Điện Thoại</th>
+                        <th>Phòng</th>
+                        <th>Loại</th>
+                        <th>Ngày/Giờ</th>
+                        <th>Mô Tả</th>
+                        <th>Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td><strong>@item.HoTen</strong></td>
+                            <td>@item.SoDienThoai</td>
+                            <td>@item.PhongId</td>
+                            <td>
+                                @if (item.LoaiRaVao == "Vào")
+                                {
+                                    <span class="badge bg-success"><i class="fas fa-arrow-right"></i> Vào</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger"><i class="fas fa-arrow-left"></i> Ra</span>
+                                }
+                            </td>
+                            <td>@item.NgayGio.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@item.MoTa</td>
+                            <td>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger" title="Xóa">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-info" role="alert">
+        <i class="fas fa-info-circle"></i> Chưa có ghi nhận nào. <a asp-action="Create" class="alert-link">Ghi nhận ra vào mới</a>
+    </div>
+}

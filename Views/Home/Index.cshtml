@@ -1,0 +1,74 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="page-header">
+    <h1><i class="fas fa-chart-pie"></i> Dashboard Quản Lý KTX</h1>
+</div>
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <h3>@ViewBag.TotalPhong</h3>
+            <p><i class="fas fa-door-open"></i> Tổng Phòng</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <h3>@ViewBag.TotalNguoiO</h3>
+            <p><i class="fas fa-users"></i> Người Đang Ở</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <h3>@ViewBag.TotalVatTu</h3>
+            <p><i class="fas fa-boxes"></i> Vật Tư</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <h3>@ViewBag.TotalSuaChua</h3>
+            <p><i class="fas fa-wrench"></i> Yêu Cầu Sửa</p>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-door-open"></i> Phòng Trống</h5>
+            </div>
+            <div class="card-body">
+                <p>Phòng sẵn sàng để sử dụng</p>
+                <h3 class="text-success">@ViewBag.PhongTrong</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-exclamation-triangle"></i> Phòng Cần Sửa Chữa</h5>
+            </div>
+            <div class="card-body">
+                <p>Phòng đang chờ sửa chữa</p>
+                <h3 class="text-danger">@ViewBag.PhongBaoTri</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-info-circle"></i> Thông Tin Nhanh</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Dung tích trung bình mỗi phòng:</strong> @ViewBag.DungLuongTrungBinh người</p>
+                <p><strong>Tỷ lệ lấp đầy:</strong> <span class="badge bg-info">@ViewBag.TyLeLapDay%</span></p>
+                <p><strong>Tổng chi phí sửa chữa (tháng này):</strong> <span class="badge bg-warning">@ViewBag.ChiPhiSuaChuaThang</span></p>
+            </div>
+        </div>
+    </div>
+</div>

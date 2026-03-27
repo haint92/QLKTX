@@ -1,0 +1,67 @@
+@model QLKTX.Models.SuaChua
+
+@{
+    ViewData["Title"] = "Báo Cáo Sửa Chữa";
+}
+
+<div class="page-header">
+    <h1><i class="fas fa-tools"></i> Báo Cáo Sửa Chữa</h1>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Thông Tin Sửa Chữa</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div class="mb-3">
+                        <label asp-for="PhongId" class="form-label"><i class="fas fa-door-open"></i> Chọn Phòng</label>
+                        <select asp-for="PhongId" class="form-select" required>
+                            <option value="">-- Chọn Phòng --</option>
+                            @foreach (var phong in ViewBag.Phongs)
+                            {
+                                <option value="@phong.Id">@phong.SoPhong (Tầng @phong.Tang)</option>
+                            }
+                        </select>
+                        <span asp-validation-for="PhongId" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="MoTa" class="form-label"><i class="fas fa-file-alt"></i> Mô Tả Vấn Đề</label>
+                        <textarea asp-for="MoTa" class="form-control" rows="4" placeholder="Mô tả chi tiết vấn đề cần sửa..." required></textarea>
+                        <span asp-validation-for="MoTa" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="ChiPhi" class="form-label"><i class="fas fa-money-bill"></i> Dự Tính Chi Phí (VNĐ)</label>
+                            <input asp-for="ChiPhi" class="form-control" type="number" placeholder="0" />
+                            <span asp-validation-for="ChiPhi" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="NhanVienSua" class="form-label"><i class="fas fa-user"></i> Nhân Viên Sửa</label>
+                            <input asp-for="NhanVienSua" class="form-control" placeholder="Tên nhân viên" />
+                            <span asp-validation-for="NhanVienSua" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="GhiChu" class="form-label"><i class="fas fa-sticky-note"></i> Ghi Chú</label>
+                        <textarea asp-for="GhiChu" class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Lưu
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Hủy
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

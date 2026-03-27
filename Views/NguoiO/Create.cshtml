@@ -1,0 +1,102 @@
+@model QLKTX.Models.NguoiO
+
+@{
+    ViewData["Title"] = "Thêm Người Ở Mới";
+}
+
+<div class="page-header">
+    <h1><i class="fas fa-plus-circle"></i> Thêm Người Ở Mới</h1>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Thông Tin Người Ở</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="MaCongNhan" class="form-label"><i class="fas fa-barcode"></i> Mã Công Nhân</label>
+                            <input asp-for="MaCongNhan" class="form-control" placeholder="VD: CN001234" />
+                            <span asp-validation-for="MaCongNhan" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="HoTen" class="form-label"><i class="fas fa-user"></i> Họ Tên</label>
+                            <input asp-for="HoTen" class="form-control" required />
+                            <span asp-validation-for="HoTen" class="text-danger"></span>
+                        </div>
+                 
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="CMND" class="form-label"><i class="fas fa-id-card"></i> CMND/CCCD</label>
+                            <input asp-for="CMND" class="form-control" required />
+                            <span asp-validation-for="CMND" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="SoDienThoai" class="form-label"><i class="fas fa-phone"></i> Số Điện Thoại</label>
+                            <input asp-for="SoDienThoai" class="form-control" required />
+                            <span asp-validation-for="SoDienThoai" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="SoDienThoaiNguoiThan" class="form-label"><i class="fas fa-mobile-alt"></i> SĐT Người Thân</label>
+                            <input asp-for="SoDienThoaiNguoiThan" class="form-control" placeholder="VD: 0912345678" />
+                            <span asp-validation-for="SoDienThoaiNguoiThan" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="QueQuan" class="form-label"><i class="fas fa-mobile-alt"></i> Quê quán</label>
+                            <input asp-for="QueQuan" class="form-control" placeholder="VD: Phường Phương Liễu, Tỉnh Bắc Ninh" />
+                            <span asp-validation-for="QueQuan" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="PhongId" class="form-label"><i class="fas fa-door-open"></i> Chọn Phòng</label>
+                            <select asp-for="PhongId" class="form-select" required>
+                                <option value="">-- Chọn Phòng --</option>
+                                @foreach (var phong in ViewBag.Phongs)
+                                {
+                                    <option value="@phong.Id">@phong.SoPhong (Tầng @phong.Tang)</option>
+                                }
+                            </select>
+                            <span asp-validation-for="PhongId" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="QuanHe" class="form-label"><i class="fas fa-info-circle"></i> Thông tin</label>
+                            <select asp-for="QuanHe" class="form-select" required>
+                                <option value="">-- Chọn Thông tin --</option>
+                                <option value="Thời vụ">Thời vụ</option>
+                                <option value="Công nhân">Công nhân</option>
+                                <option value="Nhân viên">Nhân viên</option>
+                            </select>
+                            <span asp-validation-for="QuanHe" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="GhiChu" class="form-label"><i class="fas fa-sticky-note"></i> Ghi Chú</label>
+                        <textarea asp-for="GhiChu" class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Lưu
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Hủy
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

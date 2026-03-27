@@ -1,0 +1,55 @@
+@model QLKTX.Models.NguoiO
+
+@{
+    ViewData["Title"] = "Xóa Người Ở";
+}
+
+<div class="page-header">
+    <h1><i class="fas fa-trash"></i> Xóa Người Ở</h1>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="alert alert-danger" role="alert">
+            <i class="fas fa-exclamation-triangle"></i> 
+            <strong>Cảnh báo!</strong> Bạn sắp xóa hồ sơ của <strong>@Model.HoTen</strong>. 
+            Hành động này không thể hoàn tác.
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Thông Tin Người Ở</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Mã Công Nhân:</strong> <span class="badge bg-primary">@Model.MaCongNhan</span></p>
+                <p><strong>Tên:</strong> @Model.HoTen</p>
+                <p><strong>Quê quán:</strong> @Model.QueQuan</p>
+                <p><strong>CMND:</strong> @Model.CMND</p>
+                <p><strong>Phòng:</strong> @Model.Phong?.SoPhong</p>
+                <p><strong>Số Điện Thoại:</strong> @Model.SoDienThoai</p>
+                <p><strong>SĐT Người Thân:</strong> @Model.SoDienThoaiNguoiThan</p>
+                <p><strong>Trạng Thái:</strong> 
+                    @if (Model.TrangThai == "Đang ở")
+                    {
+                        <span class="badge bg-success">Đang ở</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Đã ra</span>
+                    }
+                </p>
+            </div>
+        </div>
+
+        <div class="mt-3 d-flex gap-2">
+            <form asp-action="Delete" asp-route-id="@Model.Id" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-danger">
+                    <i class="fas fa-check"></i> Xác Nhận Xóa
+                </button>
+            </form>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="fas fa-times"></i> Hủy
+            </a>
+        </div>
+    </div>
+</div>

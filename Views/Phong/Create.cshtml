@@ -1,0 +1,63 @@
+@model QLKTX.Models.Phong
+
+@{
+    ViewData["Title"] = "Thêm Phòng Mới";
+}
+
+<div class="page-header">
+    <h1><i class="fas fa-plus-circle"></i> Thêm Phòng Mới</h1>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Thông Tin Phòng</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="SoPhong" class="form-label"><i class="fas fa-door-open"></i> Số Phòng</label>
+                            <input asp-for="SoPhong" class="form-control" placeholder="VD: A101" required />
+                            <span asp-validation-for="SoPhong" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Tang" class="form-label"><i class="fas fa-layer-group"></i> Tầng</label>
+                            <input asp-for="Tang" class="form-control" type="number" placeholder="Nhập tầng" required />
+                            <span asp-validation-for="Tang" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="SucChua" class="form-label"><i class="fas fa-users"></i> Sức Chứa (người)</label>
+                            <input asp-for="SucChua" class="form-control" type="number" placeholder="VD: 4" required />
+                            <span asp-validation-for="SucChua" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="GiaThang" class="form-label"><i class="fas fa-money-bill"></i> Giá/Tháng (VNĐ)</label>
+                            <input asp-for="GiaThang" class="form-control" type="number" placeholder="VD: 500000" required />
+                            <span asp-validation-for="GiaThang" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="GhiChu" class="form-label"><i class="fas fa-sticky-note"></i> Ghi Chú</label>
+                        <textarea asp-for="GhiChu" class="form-control" rows="3" placeholder="Ghi chú thêm..."></textarea>
+                        <span asp-validation-for="GhiChu" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Lưu
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Hủy
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

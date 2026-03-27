@@ -1,0 +1,66 @@
+@model IEnumerable<QLKTX.Models.VatTu>
+
+@{
+    ViewData["Title"] = "Quản Lý Vật Tư";
+}
+
+<div class="page-header">
+    <div class="row">
+        <div class="col-md-8">
+            <h1><i class="fas fa-boxes"></i> Danh Sách Vật Tư</h1>
+        </div>
+        <div class="col-md-4 text-end">
+            <a asp-action="Create" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Thêm Vật Tư Mới
+            </a>
+        </div>
+    </div>
+</div>
+
+@if (Model.Any())
+{
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Tên Vật Tư</th>
+                        <th>Số Lượng</th>
+                        <th>Đơn Vị</th>
+                        <th>Giá Tiền</th>
+                        <th>Nhân Sự</th>
+                        <th>Ngày Nhập</th>
+                        <th>Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td><strong>@item.TenVatTu</strong></td>
+                            <td><span class="badge bg-info">@item.SoLuong</span></td>
+                            <td>@item.DonVi</td>
+                            <td>@item.GiaTien.ToString("C")</td>
+                            <td>@item.NhanSu</td>
+                            <td>@item.NgayNhap.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning" title="Chỉnh sửa">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger" title="Xóa">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-info" role="alert">
+        <i class="fas fa-info-circle"></i> Chưa có vật tư nào. <a asp-action="Create" class="alert-link">Thêm vật tư mới</a>
+    </div>
+}

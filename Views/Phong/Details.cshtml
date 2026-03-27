@@ -1,0 +1,156 @@
+@model QLKTX.Models.Phong
+
+@{
+    ViewData["Title"] = "Chi Tiết Phòng";
+}
+
+<div class="page-header">
+    <h1><i class="fas fa-info-circle"></i> Chi Tiết Phòng @Model.SoPhong</h1>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Thông Tin Phòng</h5>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <p><strong>Số Phòng:</strong> @Model.SoPhong</p>
+                        <p><strong>Tầng:</strong> @Model.Tang</p>
+                        <p><strong>Sức Chứa:</strong> @Model.SucChua người</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Giá/Tháng:</strong> @Model.GiaThang.ToString("C")</p>
+                        <p><strong>Trạng Thái:</strong>
+                            @if (Model.TrangThai == "Trống")
+                            {
+                                <span class="badge bg-success">Trống</span>
+                            }
+                            else if (Model.TrangThai == "Đầy")
+                            {
+                                <span class="badge bg-warning">Đầy</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Bảo trì</span>
+                            }
+                        </p>
+                        <p><strong>Người Ở:</strong> <span class="badge bg-info">@Model.SoNguoiHienCo/@Model.SucChua</span></p>
+                    </div>
+                </div>
+                @if (!string.IsNullOrEmpty(Model.GhiChu))
+                {
+                    <p><strong>Ghi Chú:</strong> @Model.GhiChu</p>
+                }
+                <p><strong>Ngày Tạo:</strong> @Model.NgayTao.ToString("dd/MM/yyyy")</p>
+            </div>
+        </div>
+
+        @if (Model.NguoiO.Any())
+        {
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-users"></i> Người Ở Trong Phòng</h5>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Tên</th>
+                                <th>CMND</th>
+                                <th>Số Điện Thoại</th>
+                                <th>Trạng Thái</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var ng in Model.NguoiO)
+                            {
+                                <tr>
+                                    <td>@ng.HoTen</td>
+                                    <td>@ng.CMND</td>
+                                    <td>@ng.SoDienThoai</td>
+                                    <td>
+                                        @if (ng.TrangThai == "Đang ở")
+                                        {
+                                            <span class="badge bg-success">Đang ở</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">Đã ra</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+
+        @if (Model.SuaChua.Any())
+        {
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-wrench"></i> Lịch Sửa Chữa</h5>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Mô Tả</th>
+                                <th>Trạng Thái</th>
+                                <th>Chi Phí</th>
+                                <th>Ngày</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var sc in Model.SuaChua)
+                            {
+                                <tr>
+                                    <td>@sc.MoTa</td>
+                                    <td>
+                                        @if (sc.TrangThai == "Chưa sửa")
+                                        {
+                                            <span class="badge bg-danger">Chưa sửa</span>
+                                        }
+                                        else if (sc.TrangThai == "Đang sửa")
+                                        {
+                                            <span class="badge bg-warning">Đang sửa</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-success">Đã sửa</span>
+                                        }
+                                    </td>
+                                    <td>@sc.ChiPhi.ToString("C")</td>
+                                    <td>@sc.NgayBaoCao.ToString("dd/MM/yyyy")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Thao Tác</h5>
+            </div>
+            <div class="card-body">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning w-100 mb-2">
+                    <i class="fas fa-edit"></i> Chỉnh Sửa
+                </a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger w-100 mb-2">
+                    <i class="fas fa-trash"></i> Xóa
+                </a>
+                <a asp-action="Index" class="btn btn-secondary w-100">
+                    <i class="fas fa-arrow-left"></i> Quay Lại
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

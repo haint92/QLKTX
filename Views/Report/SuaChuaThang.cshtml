@@ -1,0 +1,171 @@
+@model IEnumerable<QLKTX.Models.SuaChua>
+
+@{
+    ViewData["Title"] = "Báo Biểu Sửa Chữa";
+}
+
+<div class="page-header mb-4">
+    <h1><i class="fas fa-wrench"></i> Báo Biểu Sửa Chữa Tháng @ViewBag.ThangNam</h1>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-8">
+        <form method="get" class="form-inline">
+            <div class="form-group mr-3">
+                <label for="year" class="mr-2">Năm:</label>
+                <select name="year" id="year" class="form-control">
+                    @for (int y = DateTime.Now.Year - 2; y <= DateTime.Now.Year + 1; y++)
+                    {
+                        <option value="@y">@y</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group mr-3">
+                <label for="month" class="mr-2">Tháng:</label>
+                <select name="month" id="month" class="form-control">
+                    <option value="1">Tháng 1</option>
+                    <option value="2">Tháng 2</option>
+                    <option value="3">Tháng 3</option>
+                    <option value="4">Tháng 4</option>
+                    <option value="5">Tháng 5</option>
+                    <option value="6">Tháng 6</option>
+                    <option value="7">Tháng 7</option>
+                    <option value="8">Tháng 8</option>
+                    <option value="9">Tháng 9</option>
+                    <option value="10">Tháng 10</option>
+                    <option value="11">Tháng 11</option>
+                    <option value="12">Tháng 12</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i> Xem Báo Biểu</button>
+            <button type="button" class="btn btn-secondary ml-2" onclick="window.print()"><i class="fas fa-print"></i> In</button>
+        </form>
+    </div>
+</div>
+
+@if (ViewBag.Summary != null)
+{
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h6 class="text-muted">Tổng Yêu Cầu</h6>
+                    <h3>@ViewBag.Summary.tổngYêuCầu</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h6 class="text-muted">Đã Sửa</h6>
+                    <h3 class="text-success">@ViewBag.Summary.đã</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h6 class="text-muted">Đang Sửa</h6>
+                    <h3 class="text-warning">@ViewBag.Summary.đang</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h6 class="text-muted">Chưa Sửa</h6>
+                    <h3 class="text-danger">@ViewBag.Summary.chưa</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="text-muted">Tổng Chi Phí Sửa Chữa</h6>
+                    <h3 class="text-danger">@ViewBag.Summary.tổngChiPhi.ToString("N0") VND</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="card">
+    <div class="card-header bg-warning text-dark">
+        <h5 class="mb-0"><i class="fas fa-list"></i> Chi Tiết Yêu Cầu Sửa Chữa</h5>
+    </div>
+    <div class="card-body">
+        @if (Model.Any())
+        {
+            <table class="table table-bordered table-hover table-sm">
+                <thead class="table-light">
+                    <tr>
+                        <th width="12%">Ngày Báo Cáo</th>
+                        <th width="8%">Phòng</th>
+                        <th width="25%">Mô Tả</th>
+                        <th width="12%">Trạng Thái</th>
+                        <th width="12%">Ngày Hoàn Thành</th>
+                        <th width="12%">Chi Phí</th>
+                        <th width="15%">Nhân Viên</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.NgayBaoCao.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                @if (item.Phong != null)
+                                {
+                                    <span class="badge bg-primary">@item.Phong.SoPhong</span>
+                                }
+                            </td>
+                            <td>@item.MoTa</td>
+                            <td>
+                                @if (item.TrangThai == "Đã sửa")
+                                {
+                                    <span class="badge bg-success"><i class="fas fa-check"></i> Đã Sửa</span>
+                                }
+                                else if (item.TrangThai == "Đang sửa")
+                                {
+                                    <span class="badge bg-warning"><i class="fas fa-cog fa-spin"></i> Đang Sửa</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger"><i class="fas fa-times"></i> Chưa Sửa</span>
+                                }
+                            </td>
+                            <td>@(item.NgayHoanThanh?.ToString("dd/MM/yyyy") ?? "-")</td>
+                            <td class="text-right">@item.ChiPhi.ToString("N0")</td>
+                            <td>@item.NhanVienSua</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot class="table-light">
+                    <tr>
+                        <th colspan="5" class="text-right">TỔNG CHI PHÍ:</th>
+                        <th class="text-right">@Model.Sum(x => x.ChiPhi).ToString("N0")</th>
+                        <th></th>
+                    </tr>
+                </tfoot>
+            </table>
+        }
+        else
+        {
+            <div class="alert alert-warning">
+                <i class="fas fa-info-circle"></i> Không có yêu cầu sửa chữa trong tháng này.
+            </div>
+        }
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="/Report/Dashboard" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Quay Lại</a>
+</div>
+
+<style media="print">
+    .btn, form { display: none; }
+    .table { font-size: 0.85em; }
+</style>

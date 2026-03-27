@@ -1,0 +1,124 @@
+@model IEnumerable<QLKTX.Models.VatTu>
+
+@{
+    ViewData["Title"] = "Báo Biểu Tồn Kho Vật Tư";
+}
+
+<div class="page-header mb-4">
+    <h1><i class="fas fa-boxes"></i> Báo Biểu Tồn Kho Vật Tư</h1>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <button type="button" class="btn btn-secondary" onclick="window.print()"><i class="fas fa-print"></i> In Báo Biểu</button>
+    </div>
+</div>
+
+@if (ViewBag.Summary != null)
+{
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h6 class="text-muted">Tổng Loại Vật Tư</h6>
+                    <h3>@ViewBag.Summary.tổngLoại</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h6 class="text-muted">Tổng Số Lượng</h6>
+                    <h3>@ViewBag.Summary.tổngSố</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h6 class="text-muted">Tổng Giá Trị</h6>
+                    <h3 class="text-success">@ViewBag.Summary.tổngGiáTrị.ToString("N0") VND</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="card">
+    <div class="card-header bg-info text-white">
+        <h5 class="mb-0"><i class="fas fa-list"></i> Chi Tiết Tồn Kho</h5>
+    </div>
+    <div class="card-body">
+        @if (Model.Any())
+        {
+            <table class="table table-bordered table-hover table-sm">
+                <thead class="table-light">
+                    <tr>
+                        <th width="25%">Tên Vật Tư</th>
+                        <th width="10%" class="text-center">Số Lượng</th>
+                        <th width="10%">Đơn Vị</th>
+                        <th width="12%" class="text-right">Giá Đơn Vị</th>
+                        <th width="15%" class="text-right">Giá Trị Tồn</th>
+                        <th width="15%">Ngày Nhập</th>
+                        <th width="13%">Nhân Sự</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        decimal tongGiaTri = 0;
+                    }
+                    @foreach (var item in Model)
+                    {
+                        decimal giaTri = item.GiaTien * item.SoLuong;
+                        tongGiaTri += giaTri;
+
+                        <tr>
+                            <td>@item.TenVatTu</td>
+                            <td class="text-center">
+                                <span class="badge bg-primary">@item.SoLuong</span>
+                            </td>
+                            <td>@item.DonVi</td>
+                            <td class="text-right">@item.GiaTien.ToString("N0")</td>
+                            <td class="text-right">
+                                <strong class="text-success">@giaTri.ToString("N0")</strong>
+                            </td>
+                            <td>@item.NgayNhap.ToString("dd/MM/yyyy")</td>
+                            <td>@item.NhanSu</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot class="table-light font-weight-bold">
+                    <tr>
+                        <td colspan="4" class="text-right">TỔNG GIÁ TRỊ TỒN KHO:</td>
+                        <td class="text-right">@tongGiaTri.ToString("N0")</td>
+                        <td colspan="2"></td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <div class="mt-3 alert alert-success">
+                <strong><i class="fas fa-info-circle"></i> Tóm Tắt Tồn Kho:</strong>
+                <ul class="mb-0">
+                    <li>Tổng loại vật tư: <strong>@Model.Count()</strong></li>
+                    <li>Tổng số lượng: <strong>@Model.Sum(x => x.SoLuong)</strong></li>
+                    <li>Tổng giá trị: <strong class="text-success">@Model.Sum(x => x.GiaTien * x.SoLuong).ToString("N0") VND</strong></li>
+                </ul>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning">
+                <i class="fas fa-info-circle"></i> Không có vật tư trong kho.
+            </div>
+        }
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="/Report/Dashboard" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Quay Lại</a>
+</div>
+
+<style media="print">
+    .btn { display: none; }
+    .table { font-size: 0.85em; }
+</style>

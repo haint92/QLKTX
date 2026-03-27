@@ -1,0 +1,77 @@
+@model IEnumerable<QLKTX.Models.SuaChua>
+
+@{
+    ViewData["Title"] = "Quản Lý Sửa Chữa";
+}
+
+<div class="page-header">
+    <div class="row">
+        <div class="col-md-8">
+            <h1><i class="fas fa-wrench"></i> Danh Sách Sửa Chữa</h1>
+        </div>
+        <div class="col-md-4 text-end">
+            <a asp-action="Create" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Báo Cáo Sửa Chữa
+            </a>
+        </div>
+    </div>
+</div>
+
+@if (Model.Any())
+{
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Phòng</th>
+                        <th>Mô Tả</th>
+                        <th>Trạng Thái</th>
+                        <th>Chi Phí</th>
+                        <th>Ngày Báo Cáo</th>
+                        <th>Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td><strong>@item.Phong?.SoPhong</strong></td>
+                            <td>@item.MoTa</td>
+                            <td>
+                                @if (item.TrangThai == "Chưa sửa")
+                                {
+                                    <span class="badge bg-danger">Chưa sửa</span>
+                                }
+                                else if (item.TrangThai == "Đang sửa")
+                                {
+                                    <span class="badge bg-warning">Đang sửa</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">Đã sửa</span>
+                                }
+                            </td>
+                            <td>@item.ChiPhi.ToString("C")</td>
+                            <td>@item.NgayBaoCao.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning" title="Cập nhật">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger" title="Xóa">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-info" role="alert">
+        <i class="fas fa-info-circle"></i> Chưa có yêu cầu sửa chữa nào. <a asp-action="Create" class="alert-link">Báo cáo sửa chữa mới</a>
+    </div>
+}

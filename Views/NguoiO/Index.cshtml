@@ -1,0 +1,72 @@
+@model IEnumerable<QLKTX.Models.NguoiO>
+
+@{
+    ViewData["Title"] = "Quản Lý Người Ở";
+}
+
+<div class="page-header">
+    <div class="row">
+        <div class="col-md-8">
+            <h1><i class="fas fa-users"></i> Danh Sách Người Ở</h1>
+        </div>
+        <div class="col-md-4 text-end">
+            <a asp-action="Create" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Thêm Người Ở Mới
+            </a>
+        </div>
+    </div>
+</div>
+
+@if (Model.Any())
+{
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Mã CN</th>
+                        <th>Tên</th>
+                        <th>Quê quán</th>
+                        <th>CMND</th>
+                        <th>Phòng</th>
+                        <th>Thông tin</th>
+                        <th>Số ĐT</th>
+                        <th>ĐT Người Thân</th>
+                        <th>Ngày Nhập Ở</th>
+                        <th>Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td><span class="badge bg-primary">@item.MaCongNhan</span></td>
+                            <td><strong>@item.HoTen</strong></td>
+                            <td><strong>@item.QueQuan</strong></td>
+                            <td>@item.CMND</td>
+                            <td>@item.Phong?.SoPhong</td>
+                            <td><span class="badge bg-info">@item.QuanHe</span></td>
+                            <td>@item.SoDienThoai</td>
+                            <td>@item.SoDienThoaiNguoiThan</td>
+                            <td>@item.NgayNhapO.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning" title="Chỉnh sửa">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger" title="Xóa">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-info" role="alert">
+        <i class="fas fa-info-circle"></i> Chưa có người ở nào. <a asp-action="Create" class="alert-link">Thêm người ở mới</a>
+    </div>
+}

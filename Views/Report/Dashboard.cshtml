@@ -1,0 +1,243 @@
+@{
+    ViewData["Title"] = "Báo Biểu & Thống Kê";
+}
+
+<div class="page-header">
+    <h1><i class="fas fa-chart-bar"></i> Báo Biểu & Thống Kê Tổng Hợp</h1>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card text-center">
+            <div class="card-body">
+                <h3 class="text-primary">@ViewBag.TotalPhong</h3>
+                <p class="text-muted"><i class="fas fa-door-open"></i> Tổng Phòng</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card text-center">
+            <div class="card-body">
+                <h3 class="text-success">@ViewBag.TotalNguoiO</h3>
+                <p class="text-muted"><i class="fas fa-users"></i> Người Đang Ở</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card text-center">
+            <div class="card-body">
+                <h3 class="text-danger">@ViewBag.PhongBaoTri</h3>
+                <p class="text-muted"><i class="fas fa-tools"></i> Phòng Cần Sửa</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card text-center">
+            <div class="card-body">
+                <h3 class="text-warning">@ViewBag.DoanhThuThang</h3>
+                <p class="text-muted"><i class="fas fa-coins"></i> Doanh Thu (Tháng)</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-chart-pie"></i> Phòng Theo Tầng</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="chartPhongTheoTang" style="max-height: 300px;"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-chart-line"></i> Chi Phí Sửa Chữa Năm @DateTime.Now.Year</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="chartChiPhi" style="max-height: 300px;"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="fas fa-sign-in-alt"></i> Người Vào/Ra Tháng @DateTime.Now.ToString("MM/yyyy")</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="chartNguoiRaVao" style="max-height: 300px;"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-file-alt"></i> Báo Biểu Khác</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <a href="/Report/TaiChinhThang" class="list-group-item list-group-item-action">
+                        <i class="fas fa-money-bill"></i> Báo Biểu Tài Chính Tháng
+                    </a>
+                    <a href="/Report/NguoiRaVao" class="list-group-item list-group-item-action">
+                        <i class="fas fa-sign-in-alt"></i> Báo Biểu Người Vào/Ra
+                    </a>
+                    <a href="/Report/SuaChuaThang" class="list-group-item list-group-item-action">
+                        <i class="fas fa-wrench"></i> Báo Biểu Sửa Chữa Tháng
+                    </a>
+                    <a href="/Report/KhaNangChoBo" class="list-group-item list-group-item-action">
+                        <i class="fas fa-chart-bar"></i> Báo Biểu Khả Năng Chứa Phòng
+                    </a>
+                    <a href="/Report/VatTuTon" class="list-group-item list-group-item-action">
+                        <i class="fas fa-boxes"></i> Báo Biểu Tồn Kho Vật Tư
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Chart Phòng Theo Tầng
+        fetch('/Report/ChartPhongTheoTang')
+            .then(response => response.json())
+            .then(data => {
+                const labels = data.map(x => 'Tầng ' + x.tang);
+                const ctx = document.getElementById('chartPhongTheoTang').getContext('2d');
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [
+                            {
+                                label: 'Trống',
+                                data: data.map(x => x.trống),
+                                backgroundColor: '#28a745'
+                            },
+                            {
+                                label: 'Đầy',
+                                data: data.map(x => x.đầy),
+                                backgroundColor: '#ffc107'
+                            },
+                            {
+                                label: 'Bảo Trì',
+                                data: data.map(x => x.bảoTrì),
+                                backgroundColor: '#dc3545'
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'top'
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            });
+
+        // Chart Chi Phí Sửa Chữa
+        fetch('/Report/ChartChiPhiSuaChuaThang')
+            .then(response => response.json())
+            .then(data => {
+                const labels = data.map(x => 'Tháng ' + x.tháng);
+                const ctx = document.getElementById('chartChiPhi').getContext('2d');
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Chi Phí (VND)',
+                            data: data.map(x => x.chiPhi),
+                            borderColor: '#dc3545',
+                            backgroundColor: 'rgba(220, 53, 69, 0.1)',
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'top'
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            });
+
+        // Chart Người Vào/Ra
+        fetch('/Report/ChartNguoiRaVaoThang')
+            .then(response => response.json())
+            .then(data => {
+                const labels = [...new Set(data.map(x => x.ngày))].sort((a, b) => a - b).map(x => 'Ngày ' + x);
+                const vào = data.filter(x => x.loaiRaVao === 'Vào').map(x => x.sốLượng);
+                const ra = data.filter(x => x.loaiRaVao === 'Ra').map(x => x.sốLượng);
+                
+                const ctx = document.getElementById('chartNguoiRaVao').getContext('2d');
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [
+                            {
+                                label: 'Vào',
+                                data: vào,
+                                backgroundColor: '#28a745'
+                            },
+                            {
+                                label: 'Ra',
+                                data: ra,
+                                backgroundColor: '#dc3545'
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'top'
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            });
+    </script>
+}
+
+<style>
+    .stat-card {
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        transition: transform 0.2s;
+    }
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+</style>

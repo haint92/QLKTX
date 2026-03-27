@@ -1,0 +1,161 @@
+@model IEnumerable<dynamic>
+
+@{
+    ViewData["Title"] = "Báo Biểu Khả Năng Chứa Phòng";
+}
+
+<div class="page-header mb-4">
+    <h1><i class="fas fa-chart-bar"></i> Báo Biểu Khả Năng Chứa Phòng</h1>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <button type="button" class="btn btn-secondary" onclick="window.print()"><i class="fas fa-print"></i> In Báo Biểu</button>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="fas fa-door-open"></i> Chi Tiết Khả Năng Chứa Theo Phòng</h5>
+    </div>
+    <div class="card-body">
+        @if (Model.Any())
+        {
+            <table class="table table-bordered table-hover table-sm">
+                <thead class="table-light">
+                    <tr>
+                        <th width="8%">Tầng</th>
+                        <th width="10%">Số Phòng</th>
+                        <th width="10%">Sức Chứa</th>
+                        <th width="12%">Người Hiện Có</th>
+                        <th width="12%">Khả Năng Còn</th>
+                        <th width="12%">Tỷ Lệ (%)</th>
+                        <th width="12%">Giá Tháng</th>
+                        <th width="10%">Trạng Thái</th>
+                        <th width="14%">Ghi Chú</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        int currentTang = -1;
+                        int tangCapacity = 0;
+                        int tangCurrent = 0;
+                    }
+                    @foreach (var item in Model)
+                    {
+                        @if (currentTang != item.Tang)
+                        {
+                            if (currentTang != -1)
+                            {
+                                <tr class="table-light font-weight-bold">
+                                    <td colspan="3" class="text-right">Tầng @currentTang:</td>
+                                    <td>@tangCurrent</td>
+                                    <td>@(tangCapacity - tangCurrent)</td>
+                                    <td>@(tangCapacity > 0 ? ((decimal)tangCurrent / tangCapacity * 100).ToString("F1") : "0")%</td>
+                                    <td colspan="3"></td>
+                                </tr>
+                            }
+                            currentTang = item.Tang;
+                            tangCapacity = 0;
+                            tangCurrent = 0;
+                        }
+                        tangCapacity += item.SucChua;
+                        tangCurrent += item.soNguoiHienCo;
+
+                        <tr>
+                            <td>@item.Tang</td>
+                            <td>@item.SoPhong</td>
+                            <td class="text-center">@item.SucChua</td>
+                            <td class="text-center">@item.soNguoiHienCo</td>
+                            <td class="text-center">
+                                <strong class="@(item.khaNangCo > 0 ? "text-success" : "text-danger")">
+                                    @item.khaNangCo
+                                </strong>
+                            </td>
+                            <td class="text-center">
+                                <div class="progress" style="height: 20px;">
+                                    @{
+                                        decimal percent = item.SucChua > 0 ? ((decimal)item.soNguoiHienCo / item.SucChua * 100) : 0;
+                                        string barColor = percent < 50 ? "bg-success" : percent < 80 ? "bg-warning" : "bg-danger";
+                                    }
+                                    <div class="progress-bar @barColor" role="progressbar" 
+                                         style="width: @percent%;" aria-valuenow="@percent" 
+                                         aria-valuemin="0" aria-valuemax="100">
+                                        @percent.ToString("F0")%
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-right">@item.GiaThang.ToString("N0") VND</td>
+                            <td>
+                                @if (item.TrangThai == "Trống")
+                                {
+                                    <span class="badge bg-success">Trống</span>
+                                }
+                                else if (item.TrangThai == "Đầy")
+                                {
+                                    <span class="badge bg-warning">Đầy</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Bảo Trì</span>
+                                }
+                            </td>
+                            <td>@item.GhiChu</td>
+                        </tr>
+                    }
+                    @if (currentTang != -1)
+                    {
+                        <tr class="table-light font-weight-bold">
+                            <td colspan="3" class="text-right">Tầng @currentTang:</td>
+                            <td>@tangCurrent</td>
+                            <td>@(tangCapacity - tangCurrent)</td>
+                            <td>@(tangCapacity > 0 ? ((decimal)tangCurrent / tangCapacity * 100).ToString("F1") : "0")%</td>
+                            <td colspan="3"></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="mt-4">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="alert alert-info">
+                            <h6><strong>Hệ Thống Báo Hiệu Tỷ Lệ Lấp Đầy:</strong></h6>
+                            <ul class="mb-0">
+                                <li><span class="badge bg-success">Xanh</span> &lt; 50% - Phòng Rộng Rãi</li>
+                                <li><span class="badge bg-warning">Vàng</span> 50-80% - Bình Thường</li>
+                                <li><span class="badge bg-danger">Đỏ</span> &gt; 80% - Gần Đầy</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="alert alert-primary">
+                            <h6><strong>Trạng Thái Phòng:</strong></h6>
+                            <ul class="mb-0">
+                                <li><span class="badge bg-success">Trống</span> - Sẵn sàng cho người mới</li>
+                                <li><span class="badge bg-warning">Đầy</span> - Đủ sức chứa</li>
+                                <li><span class="badge bg-danger">Bảo Trì</span> - Đang sửa chữa</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning">
+                <i class="fas fa-info-circle"></i> Không có dữ liệu phòng.
+            </div>
+        }
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="/Report/Dashboard" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Quay Lại</a>
+</div>
+
+<style media="print">
+    .btn { display: none; }
+    .table { font-size: 0.85em; }
+    .progress { margin-bottom: 0; }
+</style>
